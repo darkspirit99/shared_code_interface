@@ -1,0 +1,103 @@
+:root {
+  font-family: "Segoe UI", system-ui, sans-serif;
+  color: #f2f5fb;
+  background: #151a2b;
+  color-scheme: dark;
+}
+* { box-sizing: border-box; }
+body { margin: 0; }
+h1, h2, p { margin: 0; }
+p { color: #b9c5de; line-height: 1.6; }
+.top {
+  min-height: 4.5rem;
+  padding: 1rem clamp(1rem, 5vw, 4rem);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: .75rem;
+  border-bottom: 1px solid #38415b;
+}
+.brand { font-size: 1.125rem; font-weight: 700; }
+.brand span { color: #adceff; font-family: Consolas, monospace; margin-right: .4rem; }
+.status { color: #ffd6a3; font-size: .9rem; }
+.status[data-connected="true"] { color: #9ce8cd; }
+.landing {
+  max-width: 72rem;
+  min-height: calc(100svh - 4.5rem);
+  margin: auto;
+  display: grid;
+  grid-template-columns: 1.15fr 1fr;
+  align-items: center;
+  gap: clamp(2rem, 6vw, 5rem);
+  padding: clamp(1.25rem, 5vw, 4rem);
+}
+.landing h1 { font-size: clamp(3rem, 8vw, 6.5rem); line-height: .98; letter-spacing: -.07em; }
+.landing h1 + p { margin-top: 1.25rem; max-width: 32ch; font-size: 1.1rem; }
+.join, .people { background: #222b43; border: 1px solid #38415b; border-radius: 1rem; }
+.join { padding: clamp(1.25rem, 4vw, 2.25rem); display: grid; gap: .8rem; }
+.join h2 { margin-bottom: .5rem; }
+.join p { font-size: .9rem; }
+input, button { font: inherit; border-radius: .5rem; min-height: 2.85rem; }
+input { width: 100%; padding: .6rem; border: 1px solid #7d8caf; background: #151a2b; }
+button { border: 0; background: #adceff; color: #151a2b; font-weight: 700; cursor: pointer; }
+button:disabled { background: #8596b3; cursor: default; }
+:focus-visible { outline: 2px solid #adceff; outline-offset: 3px; }
+.workspace {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(12rem, 17rem);
+  gap: 1rem;
+  padding: 1rem clamp(1rem, 5vw, 4rem);
+}
+.editor { border: 1px solid #38415b; border-radius: 1rem; overflow: hidden; }
+.editor h1, .people h2 { font-size: 1rem; padding: 1rem; }
+.editor-body { height: max(22rem, calc(100svh - 10rem)); background: #1e1e1e; }
+.people { align-self: start; }
+.people h2 { display: flex; justify-content: space-between; }
+.people h2 span { color: #adceff; }
+.people ul { padding: 0 1rem; margin: 0; list-style: none; }
+.people li { padding: .7rem 0; border-top: 1px solid #38415b; overflow-wrap: anywhere; }
+@media (max-width: 44rem) {
+  .landing, .workspace { grid-template-columns: minmax(0, 1fr); }
+  .landing { align-content: center; }
+  .editor-body { height: 55svh; }
+}
+
+.skip-link {
+  position: absolute;
+  top: .75rem;
+  left: 1rem;
+  z-index: 10;
+  padding: .75rem 1rem;
+  background: #adceff;
+  color: #151a2b;
+  transform: translateY(-150%);
+}
+.skip-link:focus { transform: none; }
+.site-nav { display: flex; flex-wrap: wrap; gap: .4rem 1.25rem; }
+.site-nav a { display: inline-block; padding-block: .35rem; }
+.site-nav a, .project-details a { color: #adceff; text-underline-offset: .22em; }
+.site-nav a:hover, .project-details a:hover { color: #fff; }
+.landing { min-height: auto; padding-block: clamp(2rem, 7vw, 5.25rem); }
+.landing h1 { font-size: clamp(2.15rem, 4vw, 4.5rem); overflow-wrap: anywhere; }
+.project-details {
+  max-width: 72rem;
+  margin: 0 auto;
+  padding: 0 clamp(1.25rem, 5vw, 4rem) 3rem;
+}
+.project-details section { padding-block: 1.75rem; border-top: 1px solid #38415b; }
+.project-details h2 { margin-bottom: .7rem; }
+.project-details p { max-width: 72ch; }
+.project-facts { display: flex; gap: 1rem 3rem; flex-wrap: wrap; }
+.project-facts dt { color: #b9c5de; }
+.project-facts dd, .architecture dd { margin: .25rem 0 0; }
+.architecture { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1.25rem; }
+.architecture dt { font-weight: 700; }
+.architecture dd { color: #b9c5de; line-height: 1.55; }
+.project-note, .keyboard-help { font-size: .9rem; }
+.keyboard-help { padding: 0 1rem .75rem; }
+.source-list { padding-left: 1.25rem; }
+.source-list li { margin: .65rem 0; }
+@media (max-width: 44rem) {
+  .architecture { grid-template-columns: 1fr; }
+}
